@@ -1,4 +1,6 @@
-package com.keyboardshop;
+package notification;
+
+import customer.Customer;
 
 public abstract class NotificationChannel {
     public abstract Notification createNotification(Customer customer, String message);

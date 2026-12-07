@@ -1,4 +1,6 @@
-package com.keyboardshop;
+package notification;
+
+import customer.Customer;
 
 public class ConsoleChannel extends NotificationChannel {
     @Override

@@ -1,4 +1,6 @@
-package com.keyboardshop;
+package notification;
+
+import customer.Customer;
 
 public class SmsChannel extends NotificationChannel {
     private ThirdPartySmsGateway gateway;

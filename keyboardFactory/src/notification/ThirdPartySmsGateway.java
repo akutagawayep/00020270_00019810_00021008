@@ -1,4 +1,4 @@
-package com.keyboardshop;
+package notification;
 
 public class ThirdPartySmsGateway {
     public ThirdPartySmsGateway() {
