@@ -2,8 +2,6 @@ package payment;
 
 import java.util.Locale;
 
-import java.util.Locale;
-
 public abstract class CardPayment implements PaymentStrategy {
     private String cardHolder;
     private String cardNumber;

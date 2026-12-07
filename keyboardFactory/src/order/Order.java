@@ -1,11 +1,15 @@
 package order;
 
+import payment.PaymentStrategy;
+
+import java.util.Locale;
+
 public class Order {
     private String orderId;
     private String customer;
     private String keyboard;
-    private boolean status;
-    private String paymentStrategy;
+    private OrderStatus status;
+    private PaymentStrategy paymentStrategy;
 
 
 //    private Customer customer;
@@ -15,11 +19,10 @@ public class Order {
 
 
     public Order(String customer, String keyboard) {
-        this.orderId = orderId;
+        this.orderId = OrderNumberGenerator.getInstance().nextOrderId();
         this.customer = customer;
         this.keyboard = keyboard;
-        this.status = status;
-        this.paymentStrategy = paymentStrategy;
+        this.status = OrderStatus.PENDING;
     }
 
     public String getOrderId() {
@@ -38,30 +41,50 @@ public class Order {
         return 0;
     }
 
-    public boolean isStatus() {
+    public OrderStatus getStatus() {
         return status;
     }
 
-    public String getPaymentStrategy() {
+    public PaymentStrategy getPaymentStrategy() {
         return paymentStrategy;
     }
 
-    public void setPaymentStrategy(String paymentStrategy) {
-        this.paymentStrategy = paymentStrategy;
+    private void requirePending(String action) {
+        if (status != OrderStatus.PENDING) {
+            throw new InvalidOrderStateException("Cannot " + action + " order " + orderId + ": it is already " + status + ".");
+        }
+    }
+
+    public void setPaymentStrategy(PaymentStrategy strategy) {
+        requirePending("change the payment method of");
+        this.paymentStrategy = strategy;
     }
 
     public boolean processPayment() {
-        return true;
+        requirePending("pay for");
+        if (paymentStrategy == null) {
+            throw new InvalidOrderStateException("Order " + orderId + " has no payment method yet.");
+        }
+        return paymentStrategy.pay(getTotalPrice());
     }
 
+    public String getSummary() {
+        String payment = paymentStrategy == null ? "not chosen" : paymentStrategy.getMethodName();
+        return "Order " + orderId + " for " + customer + "\n" +
+                " Keyboard " + keyboard + "\n" +
+                " Total: " + String.format(Locale.US, "%.2f", getTotalPrice()) + "\n" +
+                " Status: " + status;
+    }
 
+    public void place() {
+        requirePending("place");
+        status = OrderStatus.PLACED;
+    }
 
-//    public void setPaymentStrategy(String paymentStrategy) {
-//        this.paymentStrategy = paymentStrategy;
-//    }
-//    public void setPaymentStrategy(String paymentStrategy) {
-//        this.paymentStrategy = paymentStrategy;
-//    }
+    public void setCustomer(String customer) {
+        requirePending("cancel");
+        status = OrderStatus.CANCELLED;
+    }
 
 
 }
