@@ -1,3 +1,5 @@
+package keyboard;
+
 public enum KeyboardType {
     WIRELESS("Wireless"),
     WIRED("Wired"),

@@ -1,3 +1,5 @@
+package keyboard;
+
 public abstract class BasicKeyboard implements Keyboard {
     private KeyboardType type;
     private String description;

@@ -1,3 +1,5 @@
+package keyboard;
+
 public class WirelessKeyboard extends BasicKeyboard {
     private static final double BASE_PRICE = 59.99;
 
