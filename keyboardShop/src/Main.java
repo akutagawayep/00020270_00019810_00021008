@@ -7,7 +7,7 @@ public  class Main {
         } catch (NoSuchElementException e) {
             // The input was closed (Ctrl+D / end of a file) while the app waited for a line.
             System.out.println();
-            System.out.println("Input closed - goodbye!");
+            System.out.println("Input closed, hope to see you soon");
         }
     }
 }
