@@ -1,24 +1,24 @@
 package order;
 
+import customer.Customer;
+import keyboard.Keyboard;
 import payment.PaymentStrategy;
 
 import java.util.Locale;
 
 public class Order {
     private String orderId;
-    private String customer;
-    private String keyboard;
+      private Customer customer;
+    private Keyboard keyboard;
+    //private String customer;
+    //private String keyboard;
     private OrderStatus status;
     private PaymentStrategy paymentStrategy;
 
 
-//    private Customer customer;
-//    private Keyboard keyboard;
-//    private OrderStatus status;
-//    private PaymentStrategy paymentStrategy;
 
 
-    public Order(String customer, String keyboard) {
+    public Order(Customer customer, Keyboard keyboard) {
         this.orderId = OrderNumberGenerator.getInstance().nextOrderId();
         this.customer = customer;
         this.keyboard = keyboard;
@@ -29,16 +29,16 @@ public class Order {
         return orderId;
     }
 
-    public String getCustomer() {
+    public Customer getCustomer() {
         return customer;
     }
 
-    public String getKeyboard() {
+    public Keyboard getKeyboard() {
         return keyboard;
     }
 
     public double getTotalPrice() {
-        return 0;
+        return keyboard.getPrice();
     }
 
     public OrderStatus getStatus() {
@@ -81,7 +81,7 @@ public class Order {
         status = OrderStatus.PLACED;
     }
 
-    public void setCustomer(String customer) {
+    public void cancel() {
         requirePending("cancel");
         status = OrderStatus.CANCELLED;
     }

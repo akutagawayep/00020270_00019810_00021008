@@ -18,10 +18,14 @@ public class ConsoleMenu {
         }
     }
 
-    private String readLine(String prompt) {
+    public String readLine(String prompt) {
         System.out.println("   ");
         System.out.println(prompt);
         return scanner.nextLine().trim();
+    }
+
+    public void close() {
+        scanner.close();
     }
 
     public int readChoice(String title, String[] options) {

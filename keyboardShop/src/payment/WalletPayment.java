@@ -2,7 +2,7 @@ package payment;
 
 import java.util.Locale;
 
-public abstract class WalletPayment implements PaymentStrategy{
+public class WalletPayment implements PaymentStrategy{
     private String walletId;
 
     public WalletPayment(String walletId){

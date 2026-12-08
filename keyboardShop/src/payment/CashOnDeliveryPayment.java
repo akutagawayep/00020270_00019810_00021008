@@ -3,7 +3,7 @@ package payment;
 
 import java.util.Locale;
 
-public abstract class CashOnDeliveryPayment implements PaymentStrategy{
+public class CashOnDeliveryPayment implements PaymentStrategy{
 
     public CashOnDeliveryPayment(){
     }
