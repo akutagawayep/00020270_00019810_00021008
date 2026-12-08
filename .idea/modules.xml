@@ -3,7 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/00020270_00019810_00021008.iml" filepath="$PROJECT_DIR$/.idea/00020270_00019810_00021008.iml" />
-      <module fileurl="file://$PROJECT_DIR$/keyboardFactory/keyboardFactory.iml" filepath="$PROJECT_DIR$/keyboardFactory/keyboardFactory.iml" />
+      <module fileurl="file://$PROJECT_DIR$/keyboardShop/keyboardShop.iml" filepath="$PROJECT_DIR$/keyboardShop/keyboardShop.iml" />
     </modules>
   </component>
 </project>
