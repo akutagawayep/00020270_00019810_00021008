@@ -1,9 +1,9 @@
 package stock;
 
-import decorator.KeyboardDecorator;
-import product.Customization;
-import product.Keyboard;
-import product.KeyboardType;
+import customization.KeyboardDecorator;
+import customization.Customization;
+import keyboard.Keyboard;
+import keyboard.KeyboardType;
 
 import java.util.HashMap;
 import java.util.Map;
