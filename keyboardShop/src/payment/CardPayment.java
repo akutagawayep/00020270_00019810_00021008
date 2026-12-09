@@ -13,11 +13,19 @@ public class CardPayment implements PaymentStrategy {
 
     @Override
     public boolean pay(double amount) {
+        if (cardHolder == null || cardHolder.trim().isEmpty()) {
+            System.out.println(" Payment declined: card holder name cannot be empty.");
+            return false;
+        }
+        if (cardNumber == null || cardNumber.trim().isEmpty()) {
+            System.out.println(" Payment declined: card number cannot be empty.");
+            return false;
+        }
         if (amount <= 0) {
             System.out.println(" Payment declined: the amount must be positive.");
             return false;
         }
-        System.out.println(" Paid " + String.format(Locale.US, "%.2f", amount) + " by card of " + cardHolder + ".");
+        System.out.println(" Paid $" + String.format(Locale.US, "%.2f", amount) + " by card of " + cardHolder.trim() + ".");
         return true;
     }
 

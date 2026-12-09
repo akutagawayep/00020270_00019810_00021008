@@ -40,22 +40,22 @@ public class KeyboardOrderApp {
         }
         String phoneNumber = menu.readLine(" Your phone number: ");
         while (!phoneNumber.matches("\\+?[0-9 ()-]{7,}")) {
-            System.out.println("The  phone number cannot be empty.");
-            phoneNumber = menu.readLine(" Your  phone number:");
+            System.out.println("Please enter a valid phone number (at least 7 digits).");
+            phoneNumber = menu.readLine(" Your phone number: ");
         }
         return new Customer(name, email, phoneNumber);
     }
 
     private String buildKeyboardMessage(Keyboard keyboard) {
-        return "Your keyboard:" + keyboard.getDescription() + ". Price now: " + money(keyboard.getPrice()) + ".";
+        return "Your keyboard: " + keyboard.getDescription() + ". Price now: " + money(keyboard.getPrice()) + ".";
     }
 
     private String buildOrderMessage(Order order) {
-        return "Order " + order.getOrderId() + " is " + order.getStatus() + "." + order.getKeyboard().getDescription() + ", total " + money(order.getTotalPrice()) + ", payment: " + order.getPaymentStrategy().getMethodName() + ".";
+        return "Order " + order.getOrderId() + " is " + order.getStatus() + ". " + order.getKeyboard().getDescription() + ", total " + money(order.getTotalPrice()) + ", payment: " + order.getPaymentStrategy().getMethodName() + ".";
     }
 
     private String money(double amount) {
-        return String.format(Locale.US, "%2f", amount);
+        return "$" + String.format(Locale.US, "%.2f", amount);
     }
 
     private NotificationChannel chooseNotificationChannel() {
@@ -139,9 +139,9 @@ public class KeyboardOrderApp {
                 info = "go back";
             } else {
                 int left = stock.getCustomizationStock(customization);
-                info = left > 0 ? " in stock: " + left : "out of stock";
+                info = left > 0 ? "in stock: " + left : "out of stock";
             }
-            options[i] = customization.getLabel() + "(" + info + ")";
+            options[i] = customization.getLabel() + " (" + info + ")";
         }
         return customizations[menu.readChoice("Choose customization:", options) - 1];
     }
@@ -156,9 +156,15 @@ public class KeyboardOrderApp {
             if (action == 1) {
                 Customization customization = chooseCustomization();
                 if (customization == Customization.NONE) {
-                    System.out.println("No customization was added");
+                    System.out.println("No customization was added.");
                 } else if (!KeyboardFactory.isCompatible(keyboard, customization)) {
-                    System.out.println("Sorry, " + customization.getLabel() + " is out of stock.");
+                    if (customization == Customization.CUSTOM_WIRE_DESIGN && keyboard.getType() == KeyboardType.WIRELESS) {
+                        System.out.println("Sorry, " + customization.getLabel() + " cannot be added to a Wireless keyboard.");
+                    } else {
+                        System.out.println("Sorry, " + customization.getLabel() + " has already been added to this keyboard.");
+                    }
+                } else if (!stock.reserveCustomization(customization)) {
+                    System.out.println("Sorry, " + customization.getLabel() + " is currently out of stock.");
                 } else {
                     keyboard = KeyboardFactory.addCustomization(keyboard, customization);
                     channel.notifyCustomer(customer, buildKeyboardMessage(keyboard));

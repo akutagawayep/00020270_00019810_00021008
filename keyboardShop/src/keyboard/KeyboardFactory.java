@@ -43,10 +43,10 @@ public class KeyboardFactory {
         }
 
         return switch (customization) {
-            case Customization.CUSTOM_KEYCAPS -> new CustomKeycaps(keyboard);
-            case Customization.CUSTOM_BACKLIGHT -> new CustomBacklight(keyboard);
-            case Customization.CUSTOM_WIRE_DESIGN -> new CustomWireDesign(keyboard);
-            case Customization.NONE -> keyboard;
+            case CUSTOM_KEYCAPS -> new CustomKeycaps(keyboard);
+            case CUSTOM_BACKLIGHT -> new CustomBacklight(keyboard);
+            case CUSTOM_WIRE_DESIGN -> new CustomWireDesign(keyboard);
+            case NONE -> keyboard;
         };
     }
 

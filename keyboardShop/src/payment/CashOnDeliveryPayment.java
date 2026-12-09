@@ -10,7 +10,7 @@ public class CashOnDeliveryPayment implements PaymentStrategy{
 
     @Override
     public boolean pay(double amount){
-        System.out.println("  "+ String.format(Locale.US, "%.2f", amount)+" will be paid on cash to the courier.");
+        System.out.println(" $" + String.format(Locale.US, "%.2f", amount) + " will be paid in cash to the courier.");
         return true;
     }
     @Override

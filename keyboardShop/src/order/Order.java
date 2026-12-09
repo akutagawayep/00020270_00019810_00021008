@@ -8,10 +8,8 @@ import java.util.Locale;
 
 public class Order {
     private String orderId;
-      private Customer customer;
+    private Customer customer;
     private Keyboard keyboard;
-    //private String customer;
-    //private String keyboard;
     private OrderStatus status;
     private PaymentStrategy paymentStrategy;
 
@@ -70,9 +68,10 @@ public class Order {
 
     public String getSummary() {
         String payment = paymentStrategy == null ? "not chosen" : paymentStrategy.getMethodName();
-        return "Order " + orderId + " for " + customer + "\n" +
-                " Keyboard " + keyboard + "\n" +
-                " Total: " + String.format(Locale.US, "%.2f", getTotalPrice()) + "\n" +
+        return "Order " + orderId + " for " + customer.getName() + "\n" +
+                " Keyboard: " + keyboard.getDescription() + "\n" +
+                " Total: $" + String.format(Locale.US, "%.2f", getTotalPrice()) + "\n" +
+                " Payment: " + payment + "\n" +
                 " Status: " + status;
     }
 
